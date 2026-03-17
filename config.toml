@@ -1,1 +1,47 @@
-efe
+[crest]
+model = "gfn2"             
+solvation_model = "alpb"   
+solvent = "acetonitrile"          
+ewin = 4.0                 # Conformer energy window cutoff in kcal/mol
+threads = 8                # Number of OpenMP threads for CREST/xTB
+quick = true
+
+[slurm]
+partition = "shared"   
+time = "24:00:00"       
+memory_per_cpu = "2G"  
+gres_tmp = "tmp:20G"
+
+[orca]
+functional = "r2scan-3c"   
+basis = ""                 
+solvation = "CPCM"          # Just the model name now
+solvent = "Acetonitrile"   # Explicit solvent name for the ORCA 6 %cpcm block
+keywords = "TightSCF"      
+charge = 0
+multiplicity = 1
+threads = 16               
+memory_per_core_gb = 2
+
+[slurm_orca]
+partition = "shared"
+time = "24:00:00"
+memory_per_cpu = "2G"      # SLURM memory unit
+gres_tmp = "tmp:10G"
+
+[orca_opt]
+functional = "r2scan-3c"
+basis = ""
+solvation = "CPCM"
+solvent = "Acetonitrile"
+keywords = "Opt TightSCF"  # Notice the 'Opt' keyword added here!
+charge = 0
+multiplicity = 1
+threads = 8
+memory_per_core_gb = 2
+
+[slurm_orca_opt]
+partition = "shared"
+time = "48:00:00"          # Increased time limit for optimizations
+memory_per_cpu = "2G"
+gres_tmp = "tmp:10G"

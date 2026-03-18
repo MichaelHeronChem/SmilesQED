@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/nobackup/xtst45/SmilesQED/src/modules/0_smiles_to_InChiKey_dictionary.py", line 3, in <module>
+    from rdkit import Chem
+ModuleNotFoundError: No module named 'rdkit'
+
+
+============================================================
+STARTING STEP: src/modules/0_smiles_to_InChiKey_dictionary.py
+============================================================
+
+❌ ERROR: src/modules/0_smiles_to_InChiKey_dictionary.py failed. Terminating pipeline.

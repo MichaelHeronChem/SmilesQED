@@ -1,0 +1,87 @@
+
+============================================================
+STARTING STEP: src/modules/0_smiles_to_InChiKey_dictionary.py
+============================================================
+
+
+============================================================
+STARTING STEP: src/modules/1_RDKit_geometries_from_smiles.py
+============================================================
+
+
+============================================================
+STARTING STEP: src/modules/2_CREST_from_RDKit_geometries.py
+============================================================
+Submitted NBBJYMSMWIIQGU-UHFFFAOYSA-N: Submitted batch job 16495990
+Submitted IKHGUXGNUITLKF-UHFFFAOYSA-N: Submitted batch job 16495991
+
+Waiting for specific jobs to complete: 16495990, 16495991
+   ... 2 jobs still active. Checking again in 30s.
+   ... 2 jobs still active. Checking again in 30s.
+   ... 1 jobs still active. Checking again in 30s.
+   ... 1 jobs still active. Checking again in 30s.
+   ... 1 jobs still active. Checking again in 30s.
+   ... 1 jobs still active. Checking again in 30s.
+   ... 1 jobs still active. Checking again in 30s.
+   ... 1 jobs still active. Checking again in 30s.
+   ... 1 jobs still active. Checking again in 30s.
+All monitored jobs (2) have finished.
+
+============================================================
+STARTING STEP: src/modules/3_RDKit_CREST_geom_saver.py
+============================================================
+Successfully processed 2 molecules into data/processed/<InChiKey>/
+
+
+============================================================
+STARTING STEP: src/modules/4_JSON_combiner.py
+============================================================
+Writing combined data to disk...
+Successfully combined 2 molecules into data/combined_molecules.json
+
+
+============================================================
+STARTING STEP: src/modules/5_ORCA_conformer_reranking.py
+============================================================
+Submitted NBBJYMSMWIIQGU-UHFFFAOYSA-N (Conformer 0.000)
+Submitted NBBJYMSMWIIQGU-UHFFFAOYSA-N (Conformer 0.219)
+Submitted NBBJYMSMWIIQGU-UHFFFAOYSA-N (Conformer 0.241)
+Submitted IKHGUXGNUITLKF-UHFFFAOYSA-N (Conformer 0.000)
+
+Warning: is_hpc was True but no Job IDs were detected in output.
+
+============================================================
+STARTING STEP: src/modules/6_ORCA_conf_reranking_saver.py
+============================================================
+⚠️ Warning: SCF did not converge for NBBJYMSMWIIQGU-UHFFFAOYSA-N (Conformer 0.219)
+⚠️ Warning: SCF did not converge for NBBJYMSMWIIQGU-UHFFFAOYSA-N (Conformer 0.000)
+⚠️ Warning: SCF did not converge for NBBJYMSMWIIQGU-UHFFFAOYSA-N (Conformer 0.241)
+⚠️ Warning: SCF did not converge for IKHGUXGNUITLKF-UHFFFAOYSA-N (Conformer 0.000)
+Done! All available ORCA results have been processed and JSONs updated.
+
+
+============================================================
+STARTING STEP: src/modules/7_ORCA_geometry_optimiser.py
+============================================================
+Submitted Optimization for NBBJYMSMWIIQGU-UHFFFAOYSA-N (Conformer 0.000)
+Submitted Optimization for NBBJYMSMWIIQGU-UHFFFAOYSA-N (Conformer 0.219)
+Submitted Optimization for NBBJYMSMWIIQGU-UHFFFAOYSA-N (Conformer 0.241)
+Submitted Optimization for IKHGUXGNUITLKF-UHFFFAOYSA-N (Conformer 0.000)
+
+Warning: is_hpc was True but no Job IDs were detected in output.
+
+============================================================
+STARTING STEP: src/modules/8_ORCA_geometry_opt_saver.py
+============================================================
+Processing NBBJYMSMWIIQGU-UHFFFAOYSA-N...
+  ⚠️ Conformer 0.000 did not converge (HURRAY not found).
+  ⚠️ Conformer 0.219 did not converge (HURRAY not found).
+  ⚠️ Conformer 0.241 did not converge (HURRAY not found).
+Processing IKHGUXGNUITLKF-UHFFFAOYSA-N...
+  ⚠️ Conformer 0.000 did not converge (HURRAY not found).
+Done! ORCA Optimization data gathering complete.
+
+
+============================================================
+ALL PIPELINE STEPS COMPLETED SUCCESSFULLY
+============================================================
